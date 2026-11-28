@@ -12,9 +12,8 @@ bundled-bootrom = ["gb-core/bundled-bootrom"]
 
 [dependencies]
 cpal = { workspace = true, features = ["wasm-bindgen"] }
-#crossbeam = { workspace = true }
-eframe = { workspace = true, features = ["persistence", "wgpu", "x11"] }
-egui = { workspace = true, features = ["default_fonts"] }
+eframe = { workspace = true, features = ["default_fonts", "system_fonts", "persistence", "wgpu", "wayland"] }
+egui = { workspace = true }
 gb-core = { workspace = true }
 rfd = { workspace = true }
 
