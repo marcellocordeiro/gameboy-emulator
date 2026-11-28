@@ -3,8 +3,18 @@ use std::sync::{Arc, RwLock};
 use eframe::Storage;
 use egui::ViewportCommand;
 use gb_core::{GameBoy, constants::DeviceModel, utils::button::Button};
+use muda::{
+    Menu,
+    MenuEvent,
+    MenuItem,
+    PredefinedMenuItem,
+    Submenu,
+    accelerator::{Accelerator, Code, Modifiers},
+};
+use tracing::info;
 
 use crate::{
+    app_menu::AppMenu,
     audio::Audio,
     file_manager::{BatteryStorage as _, FileInfo, FileManager},
     gameboy_task::GameBoyTask,
@@ -18,6 +28,10 @@ pub struct App {
 
     audio: Option<Audio>,
     gui: Gui,
+
+    app_menu: AppMenu,
+    // menu: Option<Menu>,
+    // menu_rx: Option<std::sync::mpsc::Receiver<MenuEvent>>,
 }
 
 impl App {
@@ -35,6 +49,7 @@ impl App {
             file_manager: file_manager.unwrap_or_default(),
             audio: None,
             gui: Gui::new(&cc.egui_ctx, running),
+            app_menu: AppMenu::new(),
         };
 
         if let Some(rom_file) = &app.file_manager.rom {
@@ -96,10 +111,35 @@ impl App {
             gb.load_battery(battery);
         }
     }
+
+    fn handle_menu_event(&mut self, event: MenuEvent) {
+        // Get the menu item ID
+        let id = event.id;
+
+        // You'll need to store menu item IDs to identify which was clicked
+        // For now, you can print to see what's being clicked
+        println!("Menu event received: {id:?}");
+
+        // Handle specific menu items
+        // Example:
+        // if id == self.save_item_id {
+        //     // Handle save
+        // }
+    }
 }
 
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, eframe_frame: &mut eframe::Frame) {
+        // Poll menu events
+        // Take the receiver temporarily
+        if let Some(rx) = self.app_menu.menu_rx.take() {
+            while let Ok(event) = rx.try_recv() {
+                self.handle_menu_event(event);
+            }
+            // Put it back
+            self.app_menu.menu_rx = Some(rx);
+        }
+
         self.handle_events(eframe_frame.storage(), ui);
 
         self.gui.render(ui, &mut self.gb_task.gb.write().unwrap());
@@ -108,10 +148,12 @@ impl eframe::App for App {
     }
 
     fn save(&mut self, storage: &mut dyn Storage) {
+        info!("Attempting to save");
         FileManager::save_battery(
             &self.gb_task.gb.read().unwrap(),
             Some(storage),
             self.file_manager.rom.as_ref(),
-        ).unwrap();
+        )
+        .unwrap();
     }
 }

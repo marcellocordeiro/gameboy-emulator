@@ -117,3 +117,4 @@ mod gui;
 mod key_mappings;
 mod sys;
 mod utils;
+mod app_menu;

@@ -69,6 +69,7 @@ serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 thiserror = "2.0.21"
 tokio = "1.54.1"
+muda = { version = "0.22.0", default-features = false }
 tokio_with_wasm = "0.9.2"
 tracing = "0.1.44"
 tracing-subscriber = "0.3.23"
