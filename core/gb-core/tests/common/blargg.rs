@@ -1,9 +1,7 @@
 use gb_core::constants::DeviceModel;
 
-use super::{
-    error::Error,
-    runners::{run_test, run_until_memory_status, run_until_serial_passed},
-};
+use super::error::Error;
+use super::runners::{run_test, run_until_memory_status, run_until_serial_passed};
 
 pub fn run_serial(model: DeviceModel, rom: &[u8]) -> Result<(), Error> {
     run_test(model, rom, |gb| {

@@ -1,10 +1,8 @@
 use std::ffi::{c_float, c_void};
 
 use button::Button;
-use gb_core::{
-    GameBoy as GameBoyInternal,
-    constants::{DeviceModel, SCREEN_HEIGHT, SCREEN_WIDTH, ScreenPixels},
-};
+use gb_core::GameBoy as GameBoyInternal;
+use gb_core::constants::{DeviceModel, SCREEN_HEIGHT, SCREEN_WIDTH, ScreenPixels};
 use types::Buffer;
 
 pub struct GameBoy(GameBoyInternal);

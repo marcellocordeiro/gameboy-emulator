@@ -1,7 +1,5 @@
-use crate::components::{
-    cpu::{Cpu, alu},
-    memory::MemoryInterface,
-};
+use crate::components::cpu::{Cpu, alu};
+use crate::components::memory::MemoryInterface;
 
 impl Cpu {
     /// INC BC

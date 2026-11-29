@@ -1,9 +1,12 @@
-use std::{ffi::OsStr, path::PathBuf};
+use std::ffi::OsStr;
+use std::path::PathBuf;
 
 use itertools::Itertools;
 
-use self::{structs::Test, test_memory::TestMemory};
-use crate::components::cpu::{Cpu, tests::single_step_tests::structs::State};
+use self::structs::Test;
+use self::test_memory::TestMemory;
+use crate::components::cpu::Cpu;
+use crate::components::cpu::tests::single_step_tests::structs::State;
 
 mod structs;
 mod test_memory;

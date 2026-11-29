@@ -1,5 +1,6 @@
 use egui::{FontId, RichText, Window};
-use gb_core::{GameBoy, components::memory::MemoryInterface as _};
+use gb_core::GameBoy;
+use gb_core::components::memory::MemoryInterface as _;
 
 use crate::gui::Gui;
 

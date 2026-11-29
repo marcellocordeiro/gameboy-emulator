@@ -1,21 +1,20 @@
-use self::{
-    color_ram::ColorRam,
-    lcd_control::LcdControl,
-    lcd_status::{LcdStatus, StatusMode},
-    oam::Oam,
-    oam_dma::OamDma,
-    video_ram::VideoRam,
-    vram_dma::VramDma,
-};
+use self::color_ram::ColorRam;
+use self::lcd_control::LcdControl;
+use self::lcd_status::{LcdStatus, StatusMode};
+use self::oam::Oam;
+use self::oam_dma::OamDma;
+use self::video_ram::VideoRam;
+use self::vram_dma::VramDma;
 use super::cartridge::Cartridge;
-use crate::{
-    DeviceModel,
-    utils::{
-        events::Events,
-        macros::{device_is_cgb, in_cgb_mode, in_cgb_mode_or_bootrom, pure_read_write_methods_u8},
-        screen::Screen,
-    },
+use crate::DeviceModel;
+use crate::utils::events::Events;
+use crate::utils::macros::{
+    device_is_cgb,
+    in_cgb_mode,
+    in_cgb_mode_or_bootrom,
+    pure_read_write_methods_u8,
 };
+use crate::utils::screen::Screen;
 
 #[expect(clippy::struct_excessive_bools)]
 pub struct Ppu {

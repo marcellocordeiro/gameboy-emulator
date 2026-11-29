@@ -1,12 +1,9 @@
-use super::{Ppu, lcd_status::StatusMode};
-use crate::{
-    DeviceModel,
-    constants::{TILE_DATA_FRAME_WIDTH_CGB, TILES_PER_LINE, TileDataFrameCgb},
-    utils::{
-        color::Color,
-        macros::{device_is_cgb, in_cgb_mode},
-    },
-};
+use super::Ppu;
+use super::lcd_status::StatusMode;
+use crate::DeviceModel;
+use crate::constants::{TILE_DATA_FRAME_WIDTH_CGB, TILES_PER_LINE, TileDataFrameCgb};
+use crate::utils::color::Color;
+use crate::utils::macros::{device_is_cgb, in_cgb_mode};
 
 const DMG_VRAM_BANKS: usize = 1;
 const CGB_VRAM_BANKS: usize = 2;

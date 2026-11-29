@@ -1,23 +1,18 @@
-use std::sync::{
-    Arc,
-    Mutex,
-    mpsc::{Receiver, Sender},
-};
+use std::sync::mpsc::{Receiver, Sender};
+use std::sync::{Arc, Mutex};
 
 use egui::{CentralPanel, MenuBar, Panel, ViewportCommand};
 use gb_core::GameBoy;
 
-use self::{
-    control::Control,
-    palettes::Palettes,
-    screen_area::ScreenArea,
-    state::State,
-    tiles::Tiles,
-};
-use crate::{
-    file_manager::{FileInfo, FileType, file_picker_async},
-    gui::{audio::Audio, browser_first_click::BrowserFirstClick, rom_drop_area::RomDropArea},
-};
+use self::control::Control;
+use self::palettes::Palettes;
+use self::screen_area::ScreenArea;
+use self::state::State;
+use self::tiles::Tiles;
+use crate::file_manager::{FileInfo, FileType, file_picker_async};
+use crate::gui::audio::Audio;
+use crate::gui::browser_first_click::BrowserFirstClick;
+use crate::gui::rom_drop_area::RomDropArea;
 
 pub enum Event {
     BootromSelected(FileInfo),
@@ -109,7 +104,7 @@ impl Gui {
     fn render_main_area(&mut self, ui: &mut egui::Ui, gb_ctx: &GameBoy) {
         CentralPanel::default().show(ui, |ui| {
             if gb_ctx.cartridge_inserted() {
-                ScreenArea::update(self, gb_ctx);
+                ScreenArea::update(self, gb_ctx.screen());
                 ScreenArea::draw(self, ui);
             } else {
                 RomDropArea::draw(self, ui);

@@ -1,11 +1,10 @@
 use bitflags::Flags;
 
 use self::registers::{ImeState, Registers};
-use crate::{
-    DeviceModel,
-    components::memory::MemoryInterface,
-    utils::{events::Events, macros::device_is_cgb},
-};
+use crate::DeviceModel;
+use crate::components::memory::MemoryInterface;
+use crate::utils::events::Events;
+use crate::utils::macros::device_is_cgb;
 
 #[derive(Default)]
 pub struct Cpu {

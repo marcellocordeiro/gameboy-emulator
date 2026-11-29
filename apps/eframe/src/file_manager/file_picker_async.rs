@@ -7,7 +7,8 @@ use gb_core::constants::{
     ROM_EXTENSIONS_DESCRIPTION,
 };
 
-use crate::{file_manager::FileInfo, gui::Event};
+use crate::file_manager::FileInfo;
+use crate::gui::Event;
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum FileType {

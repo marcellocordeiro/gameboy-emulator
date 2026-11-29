@@ -1,11 +1,10 @@
 use bitflags::bitflags;
 
 use self::channels::{Channel1, Channel2, Channel3, Channel4};
-use crate::{
-    components::apu::{frame_sequencer::FrameSequencer, high_pass_filter::HighPassFilter},
-    constants::{CPU_CLOCK_RATE, DeviceModel},
-    utils::macros::device_is_cgb,
-};
+use crate::components::apu::frame_sequencer::FrameSequencer;
+use crate::components::apu::high_pass_filter::HighPassFilter;
+use crate::constants::{CPU_CLOCK_RATE, DeviceModel};
+use crate::utils::macros::device_is_cgb;
 
 pub const AUDIO_SAMPLE_RATE: usize = 44100;
 pub const AUDIO_BUFFER_SIZE: usize = 4096;

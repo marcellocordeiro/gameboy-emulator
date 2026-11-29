@@ -1,7 +1,5 @@
-use crate::components::{
-    cpu::{Cpu, alu},
-    memory::MemoryInterface,
-};
+use crate::components::cpu::{Cpu, alu};
+use crate::components::memory::MemoryInterface;
 
 macro_rules! alu_op_r8 {
     ($self:ident, $memory:ident, $F:ident,[hl]) => {

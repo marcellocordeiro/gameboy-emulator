@@ -1,7 +1,5 @@
-use crate::{
-    DeviceModel,
-    utils::macros::{device_is_cgb, in_cgb_mode},
-};
+use crate::DeviceModel;
+use crate::utils::macros::{device_is_cgb, in_cgb_mode};
 
 #[derive(Debug, Default)]
 pub struct UndocumentedRegisters {

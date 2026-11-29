@@ -1,7 +1,5 @@
-use gb_core::{
-    GameBoy,
-    constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH},
-};
+use gb_core::GameBoy;
+use gb_core::constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH};
 
 use super::error::Error;
 

@@ -3,7 +3,8 @@ use std::sync::Arc;
 use tracing::error;
 
 use super::MbcInterface;
-use crate::{components::cartridge::info::Info, constants::ONE_KIB};
+use crate::components::cartridge::info::Info;
+use crate::constants::ONE_KIB;
 
 pub struct NoMbc {
     rom: Arc<[u8]>,

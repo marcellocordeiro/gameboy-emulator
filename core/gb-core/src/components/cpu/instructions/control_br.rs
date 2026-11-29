@@ -1,7 +1,6 @@
-use crate::components::{
-    cpu::{Cpu, registers::Flags},
-    memory::MemoryInterface,
-};
+use crate::components::cpu::Cpu;
+use crate::components::cpu::registers::Flags;
+use crate::components::memory::MemoryInterface;
 
 impl Cpu {
     /// JR i8

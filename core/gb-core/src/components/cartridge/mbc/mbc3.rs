@@ -3,10 +3,10 @@ use std::sync::Arc;
 use tracing::{error, info};
 
 use super::MbcInterface;
-use crate::{
-    components::cartridge::info::{Info, ram_banks::RAM_BANK_SIZE, rom_banks::ROM_BANK_SIZE},
-    constants::ONE_KIB,
-};
+use crate::components::cartridge::info::Info;
+use crate::components::cartridge::info::ram_banks::RAM_BANK_SIZE;
+use crate::components::cartridge::info::rom_banks::ROM_BANK_SIZE;
+use crate::constants::ONE_KIB;
 
 pub struct Mbc3 {
     rom: Arc<[u8]>,

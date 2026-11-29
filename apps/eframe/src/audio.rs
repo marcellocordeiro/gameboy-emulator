@@ -1,5 +1,6 @@
 use std::sync::mpsc;
 
+use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{
     Device,
     FromSample,
@@ -12,7 +13,6 @@ use cpal::{
     StreamConfig,
     SupportedStreamConfig,
     U24,
-    traits::{DeviceTrait, HostTrait, StreamTrait},
 };
 use gb_core::components::apu::{AUDIO_BUFFER_SIZE, AUDIO_SAMPLE_RATE, Callback, StereoSample};
 use tracing::{error, info};

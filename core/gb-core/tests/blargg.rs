@@ -1,4 +1,5 @@
-use gb_core::{GameBoy, constants::DeviceModel};
+use gb_core::GameBoy;
+use gb_core::constants::DeviceModel;
 
 use crate::common::validators::validate_screenshot;
 

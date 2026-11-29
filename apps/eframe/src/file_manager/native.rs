@@ -1,7 +1,9 @@
-use std::{io::Result, path::Path};
+use std::io::Result;
+use std::path::Path;
 
 use eframe::Storage;
-use gb_core::{GameBoy, constants::BATTERY_EXTENSIONS};
+use gb_core::GameBoy;
+use gb_core::constants::BATTERY_EXTENSIONS;
 use tracing::info;
 
 use crate::file_manager::{BatteryStorage, FileInfo, FileManager};

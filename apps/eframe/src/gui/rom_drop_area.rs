@@ -1,14 +1,13 @@
-use std::{ffi::OsStr, sync::Arc};
+use std::ffi::OsStr;
+use std::sync::Arc;
 
 use egui::{Align2, Color32, DroppedFile, Sense, TextStyle};
 use gb_core::constants::ROM_EXTENSIONS;
 use tracing::info;
 
-use crate::{
-    file_manager::FileInfo,
-    gui::{Event, Gui},
-    sys::thread::spawn,
-};
+use crate::file_manager::FileInfo;
+use crate::gui::{Event, Gui};
+use crate::sys::thread::spawn;
 
 pub struct RomDropArea;
 

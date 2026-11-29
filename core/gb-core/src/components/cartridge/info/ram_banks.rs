@@ -1,5 +1,6 @@
 use super::header::Header;
-use crate::{components::cartridge::error::CartridgeError, constants::ONE_KIB};
+use crate::components::cartridge::error::CartridgeError;
+use crate::constants::ONE_KIB;
 
 pub const RAM_BANK_SIZE: usize = 8 * ONE_KIB; // 0x2000
 pub const RAM_BANKS_CODE_ADDRESS: usize = 0x0149;

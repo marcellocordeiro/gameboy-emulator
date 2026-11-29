@@ -1,4 +1,5 @@
-use crate::components::{cpu::Cpu, memory::MemoryInterface};
+use crate::components::cpu::Cpu;
+use crate::components::memory::MemoryInterface;
 
 macro_rules! ld_r8_r8 {
     ($self:ident, $reg0:ident, $reg1:ident) => {

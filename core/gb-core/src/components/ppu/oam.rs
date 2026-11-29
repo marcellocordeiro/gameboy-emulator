@@ -1,6 +1,8 @@
 use arrayvec::ArrayVec;
 
-use super::{Ppu, lcd_status::StatusMode, sprite::SpriteObject};
+use super::Ppu;
+use super::lcd_status::StatusMode;
+use super::sprite::SpriteObject;
 
 const OAM_SIZE: usize = 0xA0;
 

@@ -1,9 +1,9 @@
-use std::{
-    sync::mpsc,
-    time::{Duration, Instant},
-};
+use std::sync::mpsc;
+use std::time::{Duration, Instant};
 
-use gb_core::{GameBoy, components::memory::MemoryInterface as _, constants::DeviceModel};
+use gb_core::GameBoy;
+use gb_core::components::memory::MemoryInterface as _;
+use gb_core::constants::DeviceModel;
 
 use super::error::Error;
 

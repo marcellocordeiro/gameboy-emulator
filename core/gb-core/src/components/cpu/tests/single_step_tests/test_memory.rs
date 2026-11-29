@@ -1,11 +1,9 @@
 use super::structs::{Cycle, Ram};
-use crate::{
-    components::{
-        apu::Apu,
-        memory::{MemoryInterface, interrupts::Interrupts, key1::Key1},
-    },
-    utils::events::Events,
-};
+use crate::components::apu::Apu;
+use crate::components::memory::MemoryInterface;
+use crate::components::memory::interrupts::Interrupts;
+use crate::components::memory::key1::Key1;
+use crate::utils::events::Events;
 
 #[derive(Default)]
 pub struct TestMemory {

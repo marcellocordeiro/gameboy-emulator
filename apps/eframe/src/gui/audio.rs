@@ -1,8 +1,7 @@
 use egui::Window;
-use gb_core::{
-    GameBoy,
-    components::{apu::Channels, memory::MemoryInterface},
-};
+use gb_core::GameBoy;
+use gb_core::components::apu::Channels;
+use gb_core::components::memory::MemoryInterface;
 
 use crate::gui::Gui;
 

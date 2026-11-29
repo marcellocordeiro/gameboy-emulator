@@ -1,7 +1,12 @@
 use enum_dispatch::enum_dispatch;
 
-use self::{mbc1::Mbc1, mbc2::Mbc2, mbc3::Mbc3, mbc5::Mbc5, no_mbc::NoMbc};
-use super::info::{Info, mbc_type::MbcType};
+use self::mbc1::Mbc1;
+use self::mbc2::Mbc2;
+use self::mbc3::Mbc3;
+use self::mbc5::Mbc5;
+use self::no_mbc::NoMbc;
+use super::info::Info;
+use super::info::mbc_type::MbcType;
 
 #[enum_dispatch]
 pub(crate) trait MbcInterface {

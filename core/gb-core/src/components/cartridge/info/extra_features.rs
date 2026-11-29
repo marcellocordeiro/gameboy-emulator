@@ -1,4 +1,5 @@
-use super::{header::Header, mbc_type::MBC_TYPE_ADDRESS};
+use super::header::Header;
+use super::mbc_type::MBC_TYPE_ADDRESS;
 use crate::components::cartridge::error::CartridgeError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,14 +1,10 @@
-use egui::{
-    Color32,
-    TextureOptions,
-    epaint::{ColorImage, TextureHandle},
-};
-use gb_core::{
-    GameBoy,
-    constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH},
-};
+use egui::epaint::{ColorImage, TextureHandle};
+use egui::{Color32, TextureOptions};
+use gb_core::constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH};
+use gb_core::utils::screen::Screen;
 
-use crate::{gui::Gui, utils::scaling::integer_scaling_size};
+use crate::gui::Gui;
+use crate::utils::scaling::integer_scaling_size;
 
 pub struct ScreenArea {
     image: ColorImage,
@@ -38,9 +34,7 @@ impl ScreenArea {
         });
     }
 
-    pub fn update(ctx: &mut Gui, gb_ctx: &GameBoy) {
-        let screen = gb_ctx.screen();
-
+    pub fn update(ctx: &mut Gui, screen: &Screen) {
         for (dst, src) in ctx
             .screen_area
             .image

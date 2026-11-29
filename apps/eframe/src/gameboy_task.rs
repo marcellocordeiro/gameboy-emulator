@@ -1,9 +1,7 @@
 use std::sync::{Arc, Mutex, RwLock};
 
-use gb_core::{
-    GameBoy,
-    constants::{CPU_APPROX_M_CYCLES_PER_FRAME, CPU_CLOCK_RATE},
-};
+use gb_core::GameBoy;
+use gb_core::constants::{CPU_APPROX_M_CYCLES_PER_FRAME, CPU_CLOCK_RATE};
 
 use crate::sys::time::{Duration, Instant};
 

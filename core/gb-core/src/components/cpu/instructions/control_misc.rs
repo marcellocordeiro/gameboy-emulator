@@ -1,7 +1,6 @@
-use crate::{
-    components::{cpu::Cpu, memory::MemoryInterface},
-    utils::macros::device_is_cgb,
-};
+use crate::components::cpu::Cpu;
+use crate::components::memory::MemoryInterface;
+use crate::utils::macros::device_is_cgb;
 
 impl Cpu {
     pub(super) fn opcode_unused(&self) {}

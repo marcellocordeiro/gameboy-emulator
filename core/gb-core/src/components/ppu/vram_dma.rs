@@ -1,4 +1,5 @@
-use crate::{constants::DeviceModel, utils::macros::in_cgb_mode};
+use crate::constants::DeviceModel;
+use crate::utils::macros::in_cgb_mode;
 
 #[derive(Debug, Default, PartialEq, Eq)]
 pub enum DmaMode {

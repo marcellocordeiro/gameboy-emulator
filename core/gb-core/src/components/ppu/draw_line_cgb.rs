@@ -1,8 +1,7 @@
 use super::Ppu;
-use crate::{
-    constants::SCREEN_WIDTH,
-    utils::{color::Color, macros::in_cgb_mode},
-};
+use crate::constants::SCREEN_WIDTH;
+use crate::utils::color::Color;
+use crate::utils::macros::in_cgb_mode;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Priority {

@@ -2,30 +2,23 @@ use std::sync::Arc;
 
 use thiserror::Error;
 
-use self::{
-    bootrom::{Bootrom, BootromError},
-    high_ram::HighRam,
-    interrupts::Interrupts,
-    key1::Key1,
-    undocumented_registers::UndocumentedRegisters,
-    work_ram::WorkRam,
-};
-use super::cartridge::{Cartridge, error::CartridgeError};
-use crate::{
-    DeviceModel,
-    components::{
-        apu::Apu,
-        joypad::Joypad,
-        memory::key0::Key0,
-        ppu::Ppu,
-        serial::Serial,
-        timer::Timer,
-    },
-    utils::{
-        events::Events,
-        macros::{device_is_cgb, in_cgb_mode},
-    },
-};
+use self::bootrom::{Bootrom, BootromError};
+use self::high_ram::HighRam;
+use self::interrupts::Interrupts;
+use self::key1::Key1;
+use self::undocumented_registers::UndocumentedRegisters;
+use self::work_ram::WorkRam;
+use super::cartridge::Cartridge;
+use super::cartridge::error::CartridgeError;
+use crate::DeviceModel;
+use crate::components::apu::Apu;
+use crate::components::joypad::Joypad;
+use crate::components::memory::key0::Key0;
+use crate::components::ppu::Ppu;
+use crate::components::serial::Serial;
+use crate::components::timer::Timer;
+use crate::utils::events::Events;
+use crate::utils::macros::{device_is_cgb, in_cgb_mode};
 
 #[derive(Debug, Error)]
 pub enum Error {

@@ -1,9 +1,14 @@
-use gb_core::{
-    GameBoy,
-    constants::{DeviceModel, SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH, ScreenPixels},
-    utils::button::Button,
+use gb_core::GameBoy;
+use gb_core::constants::{
+    DeviceModel,
+    SCREEN_HEIGHT,
+    SCREEN_PIXELS_SIZE,
+    SCREEN_WIDTH,
+    ScreenPixels,
 };
+use gb_core::utils::button::Button;
 use key_mappings::LibretroKeyMappings;
+use libretro_rs::sys::RETRO_MEMORY_SAVE_RAM;
 use libretro_rs::{
     RetroAudioInfo,
     RetroCore,
@@ -15,7 +20,6 @@ use libretro_rs::{
     RetroSystemInfo,
     RetroVideoInfo,
     libretro_core,
-    sys::RETRO_MEMORY_SAVE_RAM,
 };
 use tracing::error;
 

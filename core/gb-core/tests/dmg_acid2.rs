@@ -1,5 +1,7 @@
-use common::{runners::run_until_break, validators::validate_screenshot};
-use gb_core::{GameBoy, constants::DeviceModel};
+use common::runners::run_until_break;
+use common::validators::validate_screenshot;
+use gb_core::GameBoy;
+use gb_core::constants::DeviceModel;
 
 mod common;
 

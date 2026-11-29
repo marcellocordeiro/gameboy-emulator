@@ -1,5 +1,8 @@
-use egui::{Window, epaint::Color32};
-use gb_core::{GameBoy, components::ppu::color_ram::ColorRam, utils::color::Color};
+use egui::Window;
+use egui::epaint::Color32;
+use gb_core::GameBoy;
+use gb_core::components::ppu::color_ram::ColorRam;
+use gb_core::utils::color::Color;
 
 use super::components::color_rect::color_rect;
 use crate::gui::Gui;

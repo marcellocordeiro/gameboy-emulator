@@ -1,5 +1,6 @@
 use super::Ppu;
-use crate::{constants::SCREEN_WIDTH, utils::color::Color};
+use crate::constants::SCREEN_WIDTH;
+use crate::utils::color::Color;
 
 impl Ppu {
     pub(super) fn draw_line_dmg(&mut self) {

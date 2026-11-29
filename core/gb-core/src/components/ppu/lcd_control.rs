@@ -1,7 +1,9 @@
 use bitflags::bitflags;
 
-use super::{Ppu, lcd_status::StatusMode};
-use crate::utils::{color::Color, macros::device_is_cgb};
+use super::Ppu;
+use super::lcd_status::StatusMode;
+use crate::utils::color::Color;
+use crate::utils::macros::device_is_cgb;
 
 bitflags!(
     /// FF40 — LCDC: LCD control

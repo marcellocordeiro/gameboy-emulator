@@ -1,4 +1,5 @@
-use crate::components::{cpu::Cpu, memory::MemoryInterface};
+use crate::components::cpu::Cpu;
+use crate::components::memory::MemoryInterface;
 
 impl Cpu {
     /// JR (relative jump to address)

@@ -1,8 +1,11 @@
 use std::sync::{Arc, mpsc};
 
-use components::{cartridge::error::CartridgeError, cpu::Cpu, memory::Memory};
+use components::cartridge::error::CartridgeError;
+use components::cpu::Cpu;
+use components::memory::Memory;
 use constants::{DeviceModel, ScreenPixels};
-use utils::{button::Button, screen::Screen};
+use utils::button::Button;
+use utils::screen::Screen;
 
 pub struct GameBoy {
     cpu: Cpu,

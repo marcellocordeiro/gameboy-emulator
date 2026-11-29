@@ -1,4 +1,6 @@
-use crate::{DeviceModel, constants::ONE_KIB, utils::macros::in_cgb_mode_or_bootrom};
+use crate::DeviceModel;
+use crate::constants::ONE_KIB;
+use crate::utils::macros::in_cgb_mode_or_bootrom;
 
 const DMG_WRAM_BANKS: usize = 2;
 const CGB_WRAM_BANKS: usize = 8;

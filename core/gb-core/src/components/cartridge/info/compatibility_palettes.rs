@@ -6,7 +6,8 @@ use palette_id::get_palette_id;
 use palette_id_index::get_palette_id_index;
 use palettes::get_palettes_from_id;
 
-use super::{licensee_code::LicenseeCode, title::Title};
+use super::licensee_code::LicenseeCode;
+use super::title::Title;
 
 pub struct CompatibilityPalettes {
     pub bg0: [u16; 4],

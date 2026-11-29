@@ -1,22 +1,16 @@
-use egui::{
-    Color32,
-    Image,
-    TextureOptions,
-    Window,
-    epaint::{ColorImage, TextureHandle, Vec2},
-};
-use gb_core::{
-    GameBoy,
-    constants::{
-        DeviceModel,
-        TILE_DATA_FRAME_HEIGHT,
-        TILE_DATA_FRAME_SIZE_CGB,
-        TILE_DATA_FRAME_WIDTH_CGB,
-        TileDataFrameCgb,
-    },
+use egui::epaint::{ColorImage, TextureHandle, Vec2};
+use egui::{Color32, Image, TextureOptions, Window};
+use gb_core::GameBoy;
+use gb_core::constants::{
+    DeviceModel,
+    TILE_DATA_FRAME_HEIGHT,
+    TILE_DATA_FRAME_SIZE_CGB,
+    TILE_DATA_FRAME_WIDTH_CGB,
+    TileDataFrameCgb,
 };
 
-use crate::{gui::Gui, utils::scaling::integer_scaling_size};
+use crate::gui::Gui;
+use crate::utils::scaling::integer_scaling_size;
 
 pub struct Tiles {
     opened: bool,

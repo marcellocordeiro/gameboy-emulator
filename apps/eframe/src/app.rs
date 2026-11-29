@@ -2,15 +2,15 @@ use std::sync::{Arc, RwLock};
 
 use eframe::Storage;
 use egui::ViewportCommand;
-use gb_core::{GameBoy, constants::DeviceModel, utils::button::Button};
+use gb_core::GameBoy;
+use gb_core::constants::DeviceModel;
+use gb_core::utils::button::Button;
 
-use crate::{
-    audio::Audio,
-    file_manager::{BatteryStorage as _, FileInfo, FileManager},
-    gameboy_task::GameBoyTask,
-    gui::{Event, Gui},
-    key_mappings::EguiKeyMappings,
-};
+use crate::audio::Audio;
+use crate::file_manager::{BatteryStorage as _, FileInfo, FileManager};
+use crate::gameboy_task::GameBoyTask;
+use crate::gui::{Event, Gui};
+use crate::key_mappings::EguiKeyMappings;
 
 pub struct App {
     gb_task: GameBoyTask,
@@ -112,6 +112,7 @@ impl eframe::App for App {
             &self.gb_task.gb.read().unwrap(),
             Some(storage),
             self.file_manager.rom.as_ref(),
-        ).unwrap();
+        )
+        .unwrap();
     }
 }

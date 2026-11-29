@@ -1,4 +1,5 @@
-use crate::components::cpu::{Cpu, alu, registers::Flags};
+use crate::components::cpu::registers::Flags;
+use crate::components::cpu::{Cpu, alu};
 
 macro_rules! alu_op_a {
     ($self:ident, $F:ident) => {

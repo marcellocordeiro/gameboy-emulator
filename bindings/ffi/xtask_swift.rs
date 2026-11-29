@@ -1,8 +1,6 @@
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    process::Command,
-};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
 const CRATE_NAME: &str = "gb-core-ffi";
 const LIB_NAME: &str = "libgb_core_ffi.a";

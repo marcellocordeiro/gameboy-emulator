@@ -1,4 +1,5 @@
-use egui::{Response, Sense, Ui, epaint::Color32};
+use egui::epaint::Color32;
+use egui::{Response, Sense, Ui};
 
 pub fn color_rect(ui: &mut Ui, color: Color32) -> Response {
     let size = ui.spacing().interact_size;
