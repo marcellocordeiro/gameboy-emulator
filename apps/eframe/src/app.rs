@@ -3,8 +3,7 @@ use std::sync::{Arc, RwLock};
 use eframe::Storage;
 use egui::ViewportCommand;
 use gb_core::GameBoy;
-use gb_core::constants::DeviceModel;
-use gb_core::utils::button::Button;
+use gb_core::types::{Button, DeviceModel};
 
 use crate::audio::Audio;
 use crate::file_manager::{BatteryStorage as _, FileInfo, FileManager};

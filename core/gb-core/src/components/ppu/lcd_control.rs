@@ -2,7 +2,8 @@ use bitflags::bitflags;
 
 use super::Ppu;
 use super::lcd_status::StatusMode;
-use crate::utils::color::Color;
+use crate::utils::cgb_color::CgbColor;
+use crate::utils::dmg_color::DmgColor;
 use crate::utils::macros::device_is_cgb;
 
 bitflags!(
@@ -125,9 +126,11 @@ impl Ppu {
             self.ly = 0;
 
             if device_is_cgb!(self) {
-                self.internal_screen.pixels.fill(Color::CGB_SYSTEM_DEFAULT);
+                self.internal_framebuffer
+                    .fill(CgbColor::CGB_SYSTEM_DEFAULT.to_accurate_color());
             } else {
-                self.internal_screen.pixels.fill(Color::DMG_SYSTEM_DEFAULT);
+                self.internal_framebuffer
+                    .fill(DmgColor::DMG_SYSTEM_DEFAULT.to_color());
             }
         }
 

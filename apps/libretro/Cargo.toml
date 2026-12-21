@@ -13,6 +13,7 @@ crate-type = ["cdylib"]
 bundled-bootrom = ["gb-core/bundled-bootrom"]
 
 [dependencies]
+core-common = { workspace = true }
 gb-core = { workspace = true }
 libretro-rs = { workspace = true }
 tracing = { workspace = true }

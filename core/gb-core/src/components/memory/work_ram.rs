@@ -1,3 +1,5 @@
+use core_common::box_utils::zeroed_boxed_slice;
+
 use crate::DeviceModel;
 use crate::constants::ONE_KIB;
 use crate::utils::macros::in_cgb_mode_or_bootrom;
@@ -37,7 +39,7 @@ impl WorkRam {
         };
 
         Self {
-            data: vec![0; size].into_boxed_slice(),
+            data: zeroed_boxed_slice(size),
             svbk: 0,
             locked_bootrom: false,
             cgb_mode: device_model.is_cgb(),

@@ -2,8 +2,7 @@ use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 use gb_core::GameBoy;
-use gb_core::components::memory::MemoryInterface as _;
-use gb_core::constants::DeviceModel;
+use gb_core::types::{DeviceModel, MemoryInterface as _};
 
 use super::error::Error;
 

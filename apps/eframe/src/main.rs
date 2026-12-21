@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use gb_core::constants::DeviceModel;
+use gb_core::types::DeviceModel;
 
 use crate::app::App;
 

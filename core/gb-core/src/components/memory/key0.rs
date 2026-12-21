@@ -1,6 +1,6 @@
 use tracing::info;
 
-use crate::constants::DeviceModel;
+use crate::types::DeviceModel;
 use crate::utils::macros::device_is_cgb;
 
 pub struct Key0 {

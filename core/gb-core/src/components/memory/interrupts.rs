@@ -15,7 +15,7 @@ bitflags! {
     }
 }
 
-#[derive(Default)]
+#[derive(Default, Clone, PartialEq, Eq)]
 pub struct Interrupts {
     pub flags: InterruptBits,  // IF
     pub enable: InterruptBits, // IE
@@ -26,12 +26,14 @@ impl Interrupts {
         self.write_flags(0xE1);
     }
 
+    #[must_use]
     pub fn has_queued_irq(&self) -> bool {
         let intersection = self.enable & self.flags;
 
         !intersection.is_empty()
     }
 
+    #[must_use]
     pub fn take_queued_irq_address(&mut self) -> Option<u16> {
         let interrupt = self.get_queued_irq()?;
 
@@ -50,6 +52,7 @@ impl Interrupts {
         Some(address)
     }
 
+    #[must_use]
     fn get_queued_irq(&self) -> Option<InterruptBits> {
         let intersection = self.enable & self.flags;
 
@@ -65,10 +68,12 @@ impl Interrupts {
         Some(interrupt)
     }
 
+    #[must_use]
     pub fn read_flags(&self) -> u8 {
         self.flags.bits() | 0b1110_0000
     }
 
+    #[must_use]
     pub fn read_enable(&self) -> u8 {
         self.enable.bits()
     }

@@ -7,6 +7,6 @@ group_imports = "StdExternalCrate"
 hex_literal_case = "Upper"
 imports_granularity = "Module"
 imports_layout = "HorizontalVertical"
-reorder_impl_items = true
+merge_derives = false
 unstable_features = true
 use_field_init_shorthand = true

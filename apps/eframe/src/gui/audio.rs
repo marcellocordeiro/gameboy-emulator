@@ -1,7 +1,6 @@
 use egui::Window;
 use gb_core::GameBoy;
-use gb_core::components::apu::Channels;
-use gb_core::components::memory::MemoryInterface;
+use gb_core::types::{ApuChannels, MemoryInterface as _};
 
 use crate::gui::Gui;
 
@@ -28,7 +27,7 @@ impl Audio {
                 let apu = gb_ctx.memory_mut().apu_mut();
                 let channels = &mut apu.ui_channel_overrides;
 
-                for (index, flag) in Channels::all().iter().enumerate() {
+                for (index, flag) in ApuChannels::all().iter().enumerate() {
                     let current_value = channels.contains(flag);
                     let mut value = current_value;
 

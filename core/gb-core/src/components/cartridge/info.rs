@@ -22,6 +22,8 @@ pub struct Info {
     pub rom_banks: usize,
     pub ram_banks: usize,
     pub cgb_flag: CgbFlag,
+
+    #[expect(dead_code)]
     pub sgb_flag: bool,
     pub licensee_code: LicenseeCode,
 }

@@ -3,7 +3,8 @@ use bitflags::bitflags;
 use self::channels::{Channel1, Channel2, Channel3, Channel4};
 use crate::components::apu::frame_sequencer::FrameSequencer;
 use crate::components::apu::high_pass_filter::HighPassFilter;
-use crate::constants::{CPU_CLOCK_RATE, DeviceModel};
+use crate::constants::CPU_CLOCK_RATE;
+use crate::types::DeviceModel;
 use crate::utils::macros::device_is_cgb;
 
 pub const AUDIO_SAMPLE_RATE: usize = 44100;
@@ -12,7 +13,7 @@ const AUDIO_CYCLES_PER_SAMPLE: usize = CPU_CLOCK_RATE / AUDIO_SAMPLE_RATE; // 95
 
 pub type StereoSample = [f32; 2];
 pub type AudioBuffer = [f32; AUDIO_BUFFER_SIZE];
-pub type Callback = dyn Fn(&[f32]) + Send + Sync;
+pub type AudioBufferSender = dyn Fn(&[f32]) + Send + Sync;
 
 bitflags! {
     #[derive(Debug, Copy, Clone)]
@@ -58,7 +59,7 @@ pub struct Apu {
 
     buffer: AudioBuffer,
     buffer_position: usize,
-    callback: Option<Box<Callback>>,
+    callback: Option<Box<AudioBufferSender>>,
 
     pub ui_channel_overrides: Channels,
 }
@@ -214,11 +215,11 @@ impl Apu {
         self.internal_cycles += 1;
     }
 
-    pub fn add_callback(&mut self, callback: Box<Callback>) {
+    pub fn add_callback(&mut self, callback: Box<AudioBufferSender>) {
         self.callback = Some(callback);
     }
 
-    pub fn take_callback(&mut self) -> Option<Box<Callback>> {
+    pub fn take_callback(&mut self) -> Option<Box<AudioBufferSender>> {
         self.callback.take()
     }
 

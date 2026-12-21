@@ -9,7 +9,7 @@ use super::info::Info;
 use super::info::mbc_type::MbcType;
 
 #[enum_dispatch]
-pub(crate) trait MbcInterface {
+pub trait MbcInterface {
     fn get_battery(&self) -> &[u8];
     fn load_battery(&mut self, file: Vec<u8>);
 

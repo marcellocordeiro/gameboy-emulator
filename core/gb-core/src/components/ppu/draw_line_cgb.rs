@@ -1,6 +1,7 @@
 use super::Ppu;
 use crate::constants::SCREEN_WIDTH;
-use crate::utils::color::Color;
+use crate::utils::cgb_color::CgbColor;
+use crate::utils::dmg_color::DmgColor;
 use crate::utils::macros::in_cgb_mode;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,7 +24,7 @@ impl Ppu {
         let screen_line = {
             let line_offset = SCREEN_WIDTH * (self.ly as usize);
 
-            &mut self.internal_screen.pixels[line_offset..(line_offset + SCREEN_WIDTH)]
+            &mut self.internal_framebuffer[line_offset..(line_offset + SCREEN_WIDTH)]
         };
 
         let should_render_win = self.lcdc.get_win_enable() && self.wy <= self.ly;
@@ -55,9 +56,8 @@ impl Ppu {
 
                 (x, y, tile_map_base_address)
             } else {
-                let pixel = Color::CGB_SYSTEM_DEFAULT;
-
-                screen_line[i as usize] = pixel;
+                // We're not zeroing the buffer after the swap, so make sure to fill it with the default color if we're skipping this pixel
+                screen_line[i as usize] = CgbColor::CGB_SYSTEM_DEFAULT.to_accurate_color();
 
                 continue;
             };
@@ -137,7 +137,7 @@ impl Ppu {
             };
 
             if in_cgb_mode!(self) {
-                let raw_color = self.bg_cram.get_color_rgb555(palette_number, color_id);
+                let cgb_color = self.bg_cram.get_cgb_color(palette_number, color_id);
 
                 if color_id == 0 || !self.lcdc.get_bg_enable() {
                     priority[i as usize] = Priority::Object;
@@ -147,11 +147,10 @@ impl Ppu {
                     priority[i as usize] = Priority::Background;
                 }
 
-                let pixel = Color::from_rgb555_accurate(raw_color);
-                screen_line[i as usize] = pixel;
+                screen_line[i as usize] = cgb_color.to_accurate_color();
             } else {
-                let color_index = Color::apply_dmg_palette(color_id, self.bgp);
-                let raw_color = self.bg_cram.get_color_rgb555(0, color_index);
+                let color_index = DmgColor::from_id(color_id).with_palette(self.bgp);
+                let cgb_color = self.bg_cram.get_cgb_color(0, color_index.value());
 
                 priority[i as usize] = if color_id == 0 {
                     Priority::Object
@@ -159,8 +158,7 @@ impl Ppu {
                     Priority::Background
                 };
 
-                let pixel = Color::from_rgb555_accurate(raw_color);
-                screen_line[i as usize] = pixel;
+                screen_line[i as usize] = cgb_color.to_accurate_color();
             }
         }
     }
@@ -173,7 +171,7 @@ impl Ppu {
         let screen_line = {
             let line_offset = SCREEN_WIDTH * (self.ly as usize);
 
-            &mut self.internal_screen.pixels[line_offset..(line_offset + SCREEN_WIDTH)]
+            &mut self.internal_framebuffer[line_offset..(line_offset + SCREEN_WIDTH)]
         };
 
         let obj_height = if self.lcdc.get_obj_size() { 16 } else { 8 };
@@ -257,24 +255,20 @@ impl Ppu {
                         continue;
                     }
 
-                    let raw_color = self
+                    let cgb_color = self
                         .obj_cram
-                        .get_color_rgb555(sprite.flags.palette_number, color_id);
+                        .get_cgb_color(sprite.flags.palette_number, color_id);
 
-                    let pixel = Color::from_rgb555_accurate(raw_color);
-
-                    screen_line[mapped_x] = pixel;
+                    screen_line[mapped_x] = cgb_color.to_accurate_color();
                 } else {
                     if priority[mapped_x] == Priority::Background && sprite.flags.bg_priority {
                         continue;
                     }
 
-                    let color_index = Color::apply_dmg_palette(color_id, selected_palette);
-                    let raw_color = self.obj_cram.get_color_rgb555(0, color_index);
+                    let color_index = DmgColor::from_id(color_id).with_palette(selected_palette);
+                    let cgb_color = self.obj_cram.get_cgb_color(0, color_index.value());
 
-                    let pixel = Color::from_rgb555_accurate(raw_color);
-
-                    screen_line[mapped_x] = pixel;
+                    screen_line[mapped_x] = cgb_color.to_accurate_color();
                 }
             }
         }

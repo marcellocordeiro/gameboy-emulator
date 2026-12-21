@@ -1,7 +1,7 @@
 pub use self::flags::Flags;
 pub use self::ime_state::ImeState;
 
-#[derive(Default)]
+#[derive(Default, Clone, PartialEq, Eq)]
 pub struct Registers {
     pub a: u8,
     pub f: Flags,
@@ -20,6 +20,7 @@ pub struct Registers {
 }
 
 impl Registers {
+    #[must_use]
     pub fn get_af(&self) -> u16 {
         let high = self.a as u16;
         let low = self.f.bits() as u16;
@@ -27,6 +28,7 @@ impl Registers {
         (high << 8) | low
     }
 
+    #[must_use]
     pub fn get_bc(&self) -> u16 {
         let high = self.b as u16;
         let low = self.c as u16;
@@ -34,6 +36,7 @@ impl Registers {
         (high << 8) | low
     }
 
+    #[must_use]
     pub fn get_de(&self) -> u16 {
         let high = self.d as u16;
         let low = self.e as u16;
@@ -41,6 +44,7 @@ impl Registers {
         (high << 8) | low
     }
 
+    #[must_use]
     pub fn get_hl(&self) -> u16 {
         let high = self.h as u16;
         let low = self.l as u16;

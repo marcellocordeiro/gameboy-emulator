@@ -528,10 +528,10 @@ impl Memory {
     }
 }
 
-pub(crate) mod bootrom;
-pub(crate) mod high_ram;
-pub(crate) mod interrupts;
-pub(crate) mod key0;
-pub(crate) mod key1;
-pub(crate) mod undocumented_registers;
-pub(crate) mod work_ram;
+pub mod bootrom;
+pub mod high_ram;
+pub mod interrupts;
+pub mod key0;
+pub mod key1;
+pub mod undocumented_registers;
+pub mod work_ram;

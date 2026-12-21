@@ -1,11 +1,14 @@
+#[cfg(not(target_endian = "little"))]
+compile_error!("Only little-endian is supported.");
+
 use std::sync::{Arc, mpsc};
 
 use components::cartridge::error::CartridgeError;
 use components::cpu::Cpu;
 use components::memory::Memory;
-use constants::{DeviceModel, ScreenPixels};
+use types::DeviceModel;
 use utils::button::Button;
-use utils::screen::Screen;
+pub use views::{RefViews, Views};
 
 pub struct GameBoy {
     cpu: Cpu,
@@ -98,6 +101,7 @@ impl GameBoy {
         &self.memory
     }
 
+    #[must_use]
     pub fn memory_mut(&mut self) -> &mut Memory {
         &mut self.memory
     }
@@ -126,49 +130,43 @@ impl GameBoy {
         }
     }
 
+    #[inline]
     pub fn step(&mut self) {
         self.cpu.step(&mut self.memory);
     }
 
+    #[inline]
     pub fn run_frame(&mut self) {
         self.cpu.run_frame(&mut self.memory);
     }
 
+    #[inline]
     pub fn set_joypad_button(&mut self, button: Button, value: bool) {
         self.memory.joypad.set_joypad_button(button, value);
     }
 
+    #[inline]
     pub fn joypad_button_down(&mut self, key: Button) {
         self.memory.joypad.joypad_button_down(key);
     }
 
+    #[inline]
     pub fn joypad_button_up(&mut self, key: Button) {
         self.memory.joypad.joypad_button_up(key);
-    }
-
-    #[must_use]
-    pub fn screen(&self) -> &Screen {
-        self.memory.ppu.screen()
-    }
-
-    pub fn draw_into_frame_rgba8888(&self, frame: &mut ScreenPixels) {
-        self.memory.ppu.screen().draw_into_frame_rgba8888(frame);
-    }
-
-    pub fn draw_into_frame_bgra8888(&self, frame: &mut ScreenPixels) {
-        self.memory.ppu.screen().draw_into_frame_bgra8888(frame);
     }
 
     pub fn add_serial_channel(&mut self, channel: mpsc::Sender<u8>) {
         self.memory.serial.add_sender(channel);
     }
 
-    pub fn add_audio_callback(&mut self, callback: Box<components::apu::Callback>) {
+    pub fn add_audio_callback(&mut self, callback: Box<components::apu::AudioBufferSender>) {
         self.memory.apu.add_callback(callback);
     }
 }
 
-pub mod components;
+mod components;
 pub mod constants;
 pub mod error;
-pub mod utils;
+pub mod types;
+mod utils;
+mod views;

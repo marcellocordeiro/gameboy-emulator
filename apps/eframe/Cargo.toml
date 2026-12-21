@@ -11,9 +11,11 @@ workspace = true
 bundled-bootrom = ["gb-core/bundled-bootrom"]
 
 [dependencies]
+bytemuck = { workspace = true, features = ["extern_crate_alloc", "min_const_generics", "must_cast"] }
+core-common = { workspace = true }
 cpal = { workspace = true, features = ["wasm-bindgen"] }
 eframe = { workspace = true, features = ["default_fonts", "system_fonts", "persistence", "wgpu", "wayland"] }
-egui = { workspace = true }
+egui = { workspace = true, features = ["bytemuck"] }
 gb-core = { workspace = true }
 rfd = { workspace = true }
 

@@ -1,5 +1,6 @@
-use gb_core::GameBoy;
-use gb_core::constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH};
+use gb_core::constants::{SCREEN_HEIGHT, SCREEN_WIDTH};
+use gb_core::{GameBoy, Views as _};
+use image::EncodableLayout;
 
 use super::error::Error;
 
@@ -22,19 +23,16 @@ pub fn validate_fibonacci(gb: &GameBoy) -> Result<(), Error> {
 }
 
 pub fn validate_screenshot(gb: &GameBoy, name: &'static str) -> Result<(), Error> {
-    #[expect(clippy::large_stack_arrays)]
-    let mut frame = [0; SCREEN_PIXELS_SIZE];
-
-    gb.draw_into_frame_rgba8888(&mut frame);
+    let frame = gb.framebuffer().into_bytes();
 
     let expected_image = image::open(format!("./tests/expected/{name}.png")).inspect_err(|_| {
-        dump_image(format!("./tests/actual/{name}.png"), &frame).unwrap();
+        dump_image(format!("./tests/actual/{name}.png"), frame.as_ref()).unwrap();
     })?;
 
-    if frame == expected_image.as_bytes() {
+    if frame.as_bytes() == expected_image.as_bytes() {
         Ok(())
     } else {
-        dump_image(format!("./tests/actual/{name}.png"), &frame)?;
+        dump_image(format!("./tests/actual/{name}.png"), frame.as_ref())?;
         Err(Error::SnapshotMismatch)
     }
 }

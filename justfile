@@ -28,7 +28,12 @@ format-cpp:
 [group("maintenance")]
 lint *ARGS:
     cargo clippy --all-targets {{ ARGS }}
+
+# Lint the eframe app with the wasm target
+[group("maintenance")]
+lint-wasm *ARGS:
     cargo clippy -p gb-eframe --target wasm32-unknown-unknown {{ ARGS }}
+
 
 # Lint and fix all crates in the workspace, then format
 [group("maintenance")]
@@ -46,6 +51,20 @@ update:
 [group("development")]
 run *ARGS:
     cargo run -p gb-eframe -- {{ ARGS }}
+
+# Run the libretro core with RetroArch in debug mode. macOS only
+[group("development")]
+[macos]
+run-retroarch-debug *ARGS:
+    cargo build -p gb-libretro
+    /Applications/RetroArch.app/Contents/MacOS/RetroArch --libretro ./target/debug/libgb_libretro.dylib {{ ARGS }}
+
+# Run the libretro core with RetroArch in release mode. macOS only
+[group("development")]
+[macos]
+run-retroarch-release *ARGS:
+    cargo build -p gb-libretro --release
+    /Applications/RetroArch.app/Contents/MacOS/RetroArch --libretro ./target/release/libgb_libretro.dylib {{ ARGS }}
 
 # Run the eframe app with the bundled bootrom
 [group("development")]

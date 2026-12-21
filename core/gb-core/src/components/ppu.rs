@@ -8,13 +8,13 @@ use self::vram_dma::VramDma;
 use super::cartridge::Cartridge;
 use crate::DeviceModel;
 use crate::utils::events::Events;
+use crate::utils::framebuffer::Framebuffer;
 use crate::utils::macros::{
     device_is_cgb,
     in_cgb_mode,
     in_cgb_mode_or_bootrom,
     pure_read_write_methods_u8,
 };
-use crate::utils::screen::Screen;
 
 #[expect(clippy::struct_excessive_bools)]
 pub struct Ppu {
@@ -56,8 +56,8 @@ pub struct Ppu {
     cgb_mode: bool,
     device_model: DeviceModel,
 
-    screen: Screen,
-    internal_screen: Screen,
+    framebuffer: Framebuffer,
+    internal_framebuffer: Framebuffer,
 }
 
 impl Ppu {
@@ -104,8 +104,8 @@ impl Ppu {
             locked_bootrom: false,
             cgb_mode: device_model.is_cgb(),
             device_model,
-            screen: Screen::default(),
-            internal_screen: Screen::default(),
+            framebuffer: Framebuffer::default(),
+            internal_framebuffer: Framebuffer::default(),
         }
     }
 
@@ -148,8 +148,8 @@ impl Ppu {
         }
     }
 
-    pub(crate) fn screen(&self) -> &Screen {
-        &self.screen
+    pub(crate) fn screen(&self) -> &Framebuffer {
+        &self.framebuffer
     }
 
     pub(crate) fn in_hblank(&self) -> bool {
@@ -381,7 +381,7 @@ impl Ppu {
             }
 
             StatusMode::Vblank => {
-                std::mem::swap(&mut self.screen, &mut self.internal_screen);
+                std::mem::swap(&mut self.framebuffer, &mut self.internal_framebuffer);
                 self.vblank_irq = true;
 
                 if self.stat.get_vblank_irq() || self.stat.get_oam_irq() {
@@ -392,7 +392,8 @@ impl Ppu {
     }
 }
 
-pub mod color_ram;
+mod color_ram;
+pub mod constants;
 mod draw_line_cgb;
 mod draw_line_dmg;
 mod lcd_control;
@@ -400,5 +401,6 @@ mod lcd_status;
 mod oam;
 mod oam_dma;
 mod sprite;
+pub mod types;
 mod video_ram;
 mod vram_dma;

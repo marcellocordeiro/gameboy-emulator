@@ -187,7 +187,7 @@ impl Cpu {
 
 mod alu;
 mod instructions;
-mod registers;
+pub mod registers;
 
 #[cfg(test)]
 mod tests;

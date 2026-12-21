@@ -5,6 +5,7 @@ use info::Info;
 use mbc::{Mbc, MbcInterface};
 
 pub struct Cartridge {
+    #[expect(dead_code)]
     pub rom: Arc<[u8]>,
     pub info: Info,
     pub mbc: Mbc,

@@ -1,4 +1,4 @@
-use gb_core::constants::DeviceModel;
+use gb_core::types::DeviceModel;
 
 use super::error::Error;
 use super::runners::{run_test, run_until_break};

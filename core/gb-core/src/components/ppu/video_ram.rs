@@ -1,8 +1,11 @@
+use core_common::box_utils::{zeroed_boxed_array, zeroed_boxed_slice};
+use core_common::color::Color;
+
 use super::Ppu;
 use super::lcd_status::StatusMode;
 use crate::DeviceModel;
-use crate::constants::{TILE_DATA_FRAME_WIDTH_CGB, TILES_PER_LINE, TileDataFrameCgb};
-use crate::utils::color::Color;
+// use crate::constants::{TILE_BANK_DATA_WIDTH, TILES_PER_LINE, TileBankDataPixels};
+use crate::utils::dmg_color::DmgColor;
 use crate::utils::macros::{device_is_cgb, in_cgb_mode};
 
 const DMG_VRAM_BANKS: usize = 1;
@@ -31,7 +34,7 @@ impl VideoRam {
         };
 
         Self {
-            data: vec![0; size].into_boxed_slice(),
+            data: zeroed_boxed_slice(size),
             vbk: 0,
             cgb_mode: device_model.is_cgb(),
             device_model,
@@ -84,40 +87,44 @@ impl VideoRam {
 
         VRAM_BANK_SIZE * (self.vbk as usize)
     }
+}
 
-    pub fn draw_tile_data_0_into_frame(&self, frame: &mut TileDataFrameCgb) {
-        const TILE_SIZE: usize = 16;
+pub const TILE_BANK_DATA_HEIGHT: usize = 192;
+pub const TILE_BANK_DATA_WIDTH: usize = 128;
+pub const TILE_BANK_DATA_SIZE: usize = TILE_BANK_DATA_WIDTH * TILE_BANK_DATA_HEIGHT;
+
+const TILES_PER_LINE: usize = 16;
+
+pub type TileBankDataPixels = [Color; TILE_BANK_DATA_SIZE];
+
+impl VideoRam {
+    pub fn as_tile_data_0_frame(&self) -> Box<TileBankDataPixels> {
         const TILE_DATA_0_START: usize = 0;
         const TILE_DATA_0_END: usize = 0x97FF - 0x8000;
 
-        let range = TILE_DATA_0_START..=TILE_DATA_0_END;
-        let (tile_data_chunks, _) = self.data[range].as_chunks::<TILE_SIZE>();
-
-        self.draw_tile_data_range_into_frame(tile_data_chunks, frame, 0);
+        self.as_draw_tile_data_range_into_frame::<TILE_DATA_0_START, TILE_DATA_0_END>()
     }
 
     /// Warning: CGB model only
-    pub fn draw_tile_data_1_into_frame(&self, frame: &mut TileDataFrameCgb) {
-        const TILE_SIZE: usize = 16;
+    pub fn as_tile_data_1_frame(&self) -> Box<TileBankDataPixels> {
         const TILE_DATA_1_START: usize = VRAM_BANK_SIZE;
         const TILE_DATA_1_END: usize = (0x97FF - 0x8000) + VRAM_BANK_SIZE;
 
-        let range = TILE_DATA_1_START..=TILE_DATA_1_END;
-        let (tile_data_chunks, _) = self.data[range].as_chunks::<TILE_SIZE>();
-
-        self.draw_tile_data_range_into_frame(
-            tile_data_chunks,
-            frame,
-            TILE_DATA_FRAME_WIDTH_CGB / 2,
-        );
+        self.as_draw_tile_data_range_into_frame::<TILE_DATA_1_START, TILE_DATA_1_END>()
     }
 
-    fn draw_tile_data_range_into_frame(
+    fn as_draw_tile_data_range_into_frame<
+        const TILE_DATA_START: usize,
+        const TILE_DATA_END: usize,
+    >(
         &self,
-        tile_data_chunks: &[[u8; 16]],
-        frame: &mut TileDataFrameCgb,
-        frame_column_offset: usize,
-    ) {
+    ) -> Box<TileBankDataPixels> {
+        const TILE_SIZE: usize = 16;
+
+        let mut frame = zeroed_boxed_array();
+        let (tile_data_chunks, _) =
+            self.data[TILE_DATA_START..=TILE_DATA_END].as_chunks::<TILE_SIZE>();
+
         for (tile_index, tile) in tile_data_chunks.iter().enumerate() {
             let tile_base_x = (tile_index % TILES_PER_LINE) * 8;
             let tile_base_y = (tile_index / TILES_PER_LINE) * 8;
@@ -133,22 +140,21 @@ impl VideoRam {
                         (hi << 1) | lo
                     };
 
-                    let pixel = Color::from_dmg_grey_color_id(color_id);
+                    let pixel = DmgColor::from_id(color_id).to_color_with_grey_palette();
 
                     let mapped_address = {
                         let mapped_x = tile_base_x + bit;
                         let mapped_y = tile_base_y + byte_line;
 
-                        (mapped_y * TILE_DATA_FRAME_WIDTH_CGB) + mapped_x + frame_column_offset
+                        (mapped_y * TILE_BANK_DATA_WIDTH) + mapped_x
                     };
 
-                    frame[mapped_address * 4] = pixel.red;
-                    frame[(mapped_address * 4) + 1] = pixel.green;
-                    frame[(mapped_address * 4) + 2] = pixel.blue;
-                    frame[(mapped_address * 4) + 3] = 0xFF;
+                    frame[mapped_address] = pixel;
                 }
             }
         }
+
+        frame
     }
 }
 

@@ -1,6 +1,5 @@
 use egui::{FontId, RichText, Window};
-use gb_core::GameBoy;
-use gb_core::components::memory::MemoryInterface as _;
+use gb_core::{GameBoy, RefViews as _};
 
 use crate::gui::Gui;
 
@@ -24,9 +23,9 @@ impl State {
         Window::new("State")
             .open(&mut ctx.state.opened)
             .show(ui, |ui| {
-                let interrupts = gb_ctx.memory().interrupts();
+                let interrupts = gb_ctx.cpu_interrupts();
 
-                let registers = gb_ctx.cpu().registers();
+                let registers = gb_ctx.cpu_registers();
                 let ie = interrupts.read_enable();
                 let r#if = interrupts.read_flags();
 

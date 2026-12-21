@@ -14,7 +14,8 @@ use cpal::{
     SupportedStreamConfig,
     U24,
 };
-use gb_core::components::apu::{AUDIO_BUFFER_SIZE, AUDIO_SAMPLE_RATE, Callback, StereoSample};
+use gb_core::constants::{AUDIO_BUFFER_SIZE, AUDIO_SAMPLE_RATE};
+use gb_core::types::{AudioBufferSender, StereoSample};
 use tracing::{error, info};
 
 type Sender = mpsc::SyncSender<StereoSample>;
@@ -36,7 +37,7 @@ impl Audio {
         }
     }
 
-    pub fn get_callback(&self) -> Box<Callback> {
+    pub fn get_callback(&self) -> Box<AudioBufferSender> {
         let sender = self.sender.clone();
 
         Box::new(move |buffer| {

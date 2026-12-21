@@ -1,12 +1,7 @@
-use gb_core::GameBoy;
-use gb_core::constants::{
-    DeviceModel,
-    SCREEN_HEIGHT,
-    SCREEN_PIXELS_SIZE,
-    SCREEN_WIDTH,
-    ScreenPixels,
-};
-use gb_core::utils::button::Button;
+use core_common::box_utils::zeroed_boxed_array;
+use gb_core::constants::{SCREEN_HEIGHT, SCREEN_WIDTH};
+use gb_core::types::{Button, DeviceModel, FramebufferBytes};
+use gb_core::{GameBoy, Views as _};
 use key_mappings::LibretroKeyMappings;
 use libretro_rs::sys::RETRO_MEMORY_SAVE_RAM;
 use libretro_rs::{
@@ -26,7 +21,7 @@ use tracing::error;
 struct Emulator {
     gb: GameBoy,
 
-    pixels: Box<ScreenPixels>,
+    pixels: Box<FramebufferBytes>,
 }
 
 impl RetroCore for Emulator {
@@ -35,10 +30,7 @@ impl RetroCore for Emulator {
 
         Self {
             gb: GameBoy::new(DeviceModel::Cgb),
-            pixels: vec![0; SCREEN_PIXELS_SIZE]
-                .into_boxed_slice()
-                .try_into()
-                .unwrap(),
+            pixels: zeroed_boxed_array(),
         }
     }
 
@@ -60,13 +52,15 @@ impl RetroCore for Emulator {
         }
 
         self.gb.run_frame();
-        self.gb.draw_into_frame_bgra8888(&mut self.pixels);
+        self.gb
+            .framebuffer()
+            .draw_into_frame_bgra8888(&mut self.pixels);
 
         runtime.upload_video_frame(
             self.pixels.as_ref(),
             SCREEN_WIDTH as u32,
             SCREEN_HEIGHT as u32,
-            SCREEN_WIDTH * 4,
+            SCREEN_WIDTH * size_of::<u32>(),
         );
     }
 

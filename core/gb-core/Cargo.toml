@@ -12,6 +12,8 @@ bundled-bootrom = []
 [dependencies]
 arrayvec = { workspace = true }
 bitflags = { workspace = true }
+bytemuck = { workspace = true, features = ["min_const_generics", "must_cast"] }
+core-common = { workspace = true }
 enum_dispatch = { workspace = true }
 itertools = { workspace = true }
 paste = { workspace = true }

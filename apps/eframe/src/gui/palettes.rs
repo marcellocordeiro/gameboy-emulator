@@ -1,8 +1,7 @@
 use egui::Window;
 use egui::epaint::Color32;
-use gb_core::GameBoy;
-use gb_core::components::ppu::color_ram::ColorRam;
-use gb_core::utils::color::Color;
+use gb_core::types::ColorPalettes;
+use gb_core::{GameBoy, Views as _};
 
 use super::components::color_rect::color_rect;
 use crate::gui::Gui;
@@ -27,34 +26,36 @@ impl Palettes {
         Window::new("Palettes")
             .open(&mut ctx.palettes.opened)
             .show(ui, |ui| {
-                let bg_palettes = &gb_ctx.memory().ppu.bg_cram;
-                let obj_palettes = &gb_ctx.memory().ppu.obj_cram;
+                let palettes = gb_ctx.palettes();
 
                 ui.horizontal(|ui| {
-                    Self::draw_ram(ui, bg_palettes);
+                    Self::draw_ram(ui, "Background", &palettes.bg);
                     ui.separator();
-                    Self::draw_ram(ui, obj_palettes);
+                    Self::draw_ram(ui, "Objects", &palettes.obj);
                 });
             });
     }
 
-    fn draw_ram(ui: &mut egui::Ui, color_ram: &ColorRam) {
+    fn draw_ram(ui: &mut egui::Ui, label: &str, palettes: &ColorPalettes) {
         ui.vertical(|ui| {
-            for palette_number in 0..8 {
+            ui.label(label);
+
+            for palette in palettes {
                 ui.horizontal(|ui| {
-                    for color_id in 0..4 {
-                        let raw_color = color_ram.get_color_rgb555(palette_number, color_id);
+                    for cgb_color in palette {
+                        let color = cgb_color.to_accurate_color();
+                        let raw_value = cgb_color.value();
 
-                        let raw_pixel = Color::from_rgb555(raw_color);
-                        let pixel = Color::from_rgb555_accurate(raw_color);
-
-                        let rgb = Color32::from_rgb(pixel.red, pixel.green, pixel.blue);
+                        let fill_color = Color32::from_rgb(color.red(), color.green(), color.blue());
                         let tooltip = format!(
-                            "RGB555: {raw_color:#06x}\n\nR: {:#04x}\nG: {:#04x}\nB: {:#04x}",
-                            raw_pixel.red, raw_pixel.green, raw_pixel.blue
+                            "Raw: {raw_value:#06x}\n\nRGB555: {:#06x}\n\nR: {:#04x}\nG: {:#04x}\nB: {:#04x}",
+                            color.to_rgb555(),
+                            color.red(),
+                            color.green(),
+                            color.blue()
                         );
 
-                        color_rect(ui, rgb).on_hover_text(tooltip);
+                        color_rect(ui, fill_color).on_hover_text(tooltip);
                     }
                 });
             }

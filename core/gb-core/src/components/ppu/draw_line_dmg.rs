@@ -1,6 +1,6 @@
 use super::Ppu;
 use crate::constants::SCREEN_WIDTH;
-use crate::utils::color::Color;
+use crate::utils::dmg_color::DmgColor;
 
 impl Ppu {
     pub(super) fn draw_line_dmg(&mut self) {
@@ -14,7 +14,7 @@ impl Ppu {
         let screen_line = {
             let line_offset = SCREEN_WIDTH * (self.ly as usize);
 
-            &mut self.internal_screen.pixels[line_offset..(line_offset + SCREEN_WIDTH)]
+            &mut self.internal_framebuffer[line_offset..(line_offset + SCREEN_WIDTH)]
         };
 
         let should_render_win = self.lcdc.get_win_enable() && self.wy <= self.ly;
@@ -46,9 +46,7 @@ impl Ppu {
 
                 (x, y, tile_map_base_address)
             } else {
-                let pixel = Color::DMG_SYSTEM_DEFAULT;
-
-                screen_line[i as usize] = pixel;
+                screen_line[i as usize] = DmgColor::DMG_SYSTEM_DEFAULT.to_color();
 
                 continue;
             };
@@ -97,8 +95,9 @@ impl Ppu {
 
             bg_priority[i as usize] = color_id != 0;
 
-            let pixel = Color::from_dmg_color_id_with_palette(color_id, self.bgp);
-            screen_line[i as usize] = pixel;
+            screen_line[i as usize] = DmgColor::from_id(color_id)
+                .with_palette(self.bgp)
+                .to_color();
         }
     }
 
@@ -110,7 +109,7 @@ impl Ppu {
         let screen_line = {
             let line_offset = SCREEN_WIDTH * (self.ly as usize);
 
-            &mut self.internal_screen.pixels[line_offset..(line_offset + SCREEN_WIDTH)]
+            &mut self.internal_framebuffer[line_offset..(line_offset + SCREEN_WIDTH)]
         };
 
         let obj_height = if self.lcdc.get_obj_size() { 16 } else { 8 };
@@ -180,9 +179,9 @@ impl Ppu {
                     continue;
                 }
 
-                let pixel = Color::from_dmg_color_id_with_palette(color_id, selected_palette);
-
-                screen_line[mapped_x] = pixel;
+                screen_line[mapped_x] = DmgColor::from_id(color_id)
+                    .with_palette(selected_palette)
+                    .to_color();
             }
         }
     }

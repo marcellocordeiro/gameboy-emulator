@@ -1,7 +1,7 @@
 use thiserror::Error;
 
-use crate::components::cartridge::error::CartridgeError;
-use crate::components::memory::bootrom::BootromError;
+pub use crate::components::cartridge::error::CartridgeError;
+pub use crate::components::memory::bootrom::BootromError;
 
 #[derive(Debug, Error)]
 pub enum GameBoyError {

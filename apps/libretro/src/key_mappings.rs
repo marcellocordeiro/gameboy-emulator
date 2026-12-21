@@ -1,4 +1,4 @@
-use gb_core::utils::button::Button;
+use gb_core::types::Button;
 use libretro_rs::RetroJoypadButton;
 
 pub trait LibretroKeyMappings {

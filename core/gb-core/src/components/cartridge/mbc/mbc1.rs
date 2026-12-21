@@ -1,5 +1,6 @@
 use std::sync::Arc;
 
+use core_common::box_utils::zeroed_boxed_slice;
 use tracing::{error, warn};
 
 use super::MbcInterface;
@@ -32,7 +33,7 @@ impl Mbc1 {
 
         Self {
             rom: cartridge_info.rom.clone(),
-            ram: vec![0; ram_banks * (8 * ONE_KIB)].into_boxed_slice(),
+            ram: zeroed_boxed_slice(ram_banks * (8 * ONE_KIB)),
 
             ram_enable: false,
             mode: false,

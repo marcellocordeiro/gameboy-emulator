@@ -1,4 +1,4 @@
-use gb_core::utils::button::Button as CoreButton;
+use gb_core::types::Button as CoreButton;
 
 #[repr(C)]
 pub enum Button {

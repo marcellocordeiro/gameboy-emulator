@@ -1,8 +1,9 @@
 use std::ffi::{c_float, c_void};
 
 use button::Button;
-use gb_core::GameBoy as GameBoyInternal;
-use gb_core::constants::{DeviceModel, SCREEN_HEIGHT, SCREEN_WIDTH, ScreenPixels};
+use gb_core::constants::{SCREEN_HEIGHT, SCREEN_WIDTH};
+use gb_core::types::{DeviceModel, FramebufferBytes};
+use gb_core::{GameBoy as GameBoyInternal, Views as _};
 use types::Buffer;
 
 pub struct GameBoy(GameBoyInternal);
@@ -117,14 +118,15 @@ pub unsafe extern "C" fn gameboy_joypad_button_down(gb_ptr: *mut GameBoy, button
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gameboy_draw_into_frame_rgba8888(gb_ptr: *mut GameBoy, frame: *mut u8) {
     let gb = &mut unsafe { &mut *gb_ptr }.0;
+    let pixels: Box<FramebufferBytes> = gb.framebuffer().to_transmuted_boxed_array();
 
-    let slice: &mut ScreenPixels = unsafe {
+    let slice: &mut FramebufferBytes = unsafe {
         std::slice::from_raw_parts_mut(frame, SCREEN_WIDTH * SCREEN_HEIGHT * 4)
             .try_into()
             .unwrap_unchecked()
     };
 
-    gb.draw_into_frame_rgba8888(slice);
+    slice.copy_from_slice(pixels.as_slice());
 }
 
 #[derive(Copy, Clone)]

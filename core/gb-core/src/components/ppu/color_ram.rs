@@ -1,7 +1,10 @@
 use tracing::error;
 
+use crate::utils::cgb_color::CgbColor;
+
 const CRAM_SIZE: usize = 64;
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ColorRam {
     data: [u8; CRAM_SIZE],
 }
@@ -14,7 +17,14 @@ impl Default for ColorRam {
     }
 }
 
+// inherent associated items are unstable :(
+// pub type ColorPalettes =
+//     [[CgbColor; ColorRam::COLORS_PER_PALETTE as usize]; ColorRam::COLOR_PALETTES_COUNT as usize];
+
 impl ColorRam {
+    // pub const COLORS_PER_PALETTE: u8 = 4;
+    // pub const COLOR_PALETTES_COUNT: u8 = 8;
+
     #[must_use]
     pub fn read(&self, address: u8) -> u8 {
         self.data[address as usize]
@@ -25,7 +35,7 @@ impl ColorRam {
     }
 
     #[must_use]
-    pub fn get_color_rgb555(&self, palette_number: u8, color_id: u8) -> u16 {
+    pub fn get_cgb_color(&self, palette_number: u8, color_id: u8) -> CgbColor {
         let palette_address = palette_number * 8;
         let color_index = color_id * 2;
         let base_address = palette_address + color_index;
@@ -33,7 +43,7 @@ impl ColorRam {
         let lo = self.read(base_address) as u16;
         let hi = self.read(base_address + 1) as u16;
 
-        (hi << 8) | lo
+        CgbColor::new((hi << 8) | lo)
     }
 
     pub fn set_palette(&mut self, palette_number: u8, colors: [u16; 4]) {
@@ -55,5 +65,27 @@ impl ColorRam {
             self.write(base_address, lo);
             self.write(base_address + 1, hi);
         }
+    }
+}
+
+const COLORS_PER_PALETTE: u8 = 4;
+const COLOR_PALETTES_COUNT: u8 = 8;
+
+type ColorPalette = [CgbColor; COLORS_PER_PALETTE as usize];
+pub type ColorPalettes = [ColorPalette; COLOR_PALETTES_COUNT as usize];
+
+impl ColorRam {
+    #[must_use]
+    pub fn as_color_palettes(&self) -> ColorPalettes {
+        let mut buffer = ColorPalettes::default();
+
+        for palette_number in 0..COLOR_PALETTES_COUNT {
+            for color_id in 0..COLORS_PER_PALETTE {
+                buffer[palette_number as usize][color_id as usize] =
+                    self.get_cgb_color(palette_number, color_id);
+            }
+        }
+
+        buffer
     }
 }

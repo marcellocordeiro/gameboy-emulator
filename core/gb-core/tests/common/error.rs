@@ -1,4 +1,4 @@
-use gb_core::components::cartridge::error::CartridgeError;
+use gb_core::error::CartridgeError;
 use thiserror::Error;
 
 #[derive(Debug, Error)]

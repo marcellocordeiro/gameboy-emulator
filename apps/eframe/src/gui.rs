@@ -2,7 +2,7 @@ use std::sync::mpsc::{Receiver, Sender};
 use std::sync::{Arc, Mutex};
 
 use egui::{CentralPanel, MenuBar, Panel, ViewportCommand};
-use gb_core::GameBoy;
+use gb_core::{GameBoy, Views as _};
 
 use self::control::Control;
 use self::palettes::Palettes;
@@ -104,7 +104,7 @@ impl Gui {
     fn render_main_area(&mut self, ui: &mut egui::Ui, gb_ctx: &GameBoy) {
         CentralPanel::default().show(ui, |ui| {
             if gb_ctx.cartridge_inserted() {
-                ScreenArea::update(self, gb_ctx.screen());
+                ScreenArea::update(self, gb_ctx.framebuffer());
                 ScreenArea::draw(self, ui);
             } else {
                 RomDropArea::draw(self, ui);

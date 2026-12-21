@@ -1,0 +1,10 @@
+[package]
+name = "core-common"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bytemuck = { workspace = true, features = ["extern_crate_alloc", "min_const_generics", "must_cast"] }

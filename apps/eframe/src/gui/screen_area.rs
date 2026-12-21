@@ -1,13 +1,12 @@
 use egui::epaint::{ColorImage, TextureHandle};
 use egui::{Color32, TextureOptions};
-use gb_core::constants::{SCREEN_HEIGHT, SCREEN_PIXELS_SIZE, SCREEN_WIDTH};
-use gb_core::utils::screen::Screen;
+use gb_core::constants::{FRAMEBUFFER_SIZE, SCREEN_HEIGHT, SCREEN_WIDTH};
+use gb_core::types::Framebuffer;
 
 use crate::gui::Gui;
 use crate::utils::scaling::integer_scaling_size;
 
 pub struct ScreenArea {
-    image: ColorImage,
     texture: TextureHandle,
 }
 
@@ -17,36 +16,35 @@ impl ScreenArea {
     pub fn new(egui_ctx: &egui::Context) -> Self {
         let image = ColorImage::new(
             [SCREEN_WIDTH, SCREEN_HEIGHT],
-            vec![Color32::BLACK; SCREEN_PIXELS_SIZE / 4],
+            vec![Color32::BLACK; FRAMEBUFFER_SIZE],
         );
 
-        let texture = egui_ctx.load_texture("main", image.clone(), Self::FILTER);
+        let texture = egui_ctx.load_texture("main", image, Self::FILTER);
 
-        Self { image, texture }
+        Self { texture }
     }
 
     pub fn draw(ctx: &Gui, ui: &mut egui::Ui) {
         ui.centered_and_justified(|ui| {
-            let size =
-                integer_scaling_size(ui.available_size(), ctx.screen_area.texture.size_vec2());
+            let size = integer_scaling_size(
+                ui.available_size(),
+                ctx.screen_area.texture.resolution_vec2(),
+            );
 
             ui.image((ctx.screen_area.texture.id(), size));
         });
     }
 
-    pub fn update(ctx: &mut Gui, screen: &Screen) {
-        for (dst, src) in ctx
-            .screen_area
-            .image
-            .pixels
-            .iter_mut()
-            .zip(screen.pixels.iter())
-        {
-            *dst = Color32::from_rgba_unmultiplied(src.red, src.green, src.blue, src.alpha);
-        }
+    pub fn update(ctx: &mut Gui, screen: Framebuffer) {
+        let image = {
+            let pixels: Box<[Color32; FRAMEBUFFER_SIZE]> = screen.to_transmuted_boxed_array();
 
-        ctx.screen_area
-            .texture
-            .set(ctx.screen_area.image.clone(), Self::FILTER);
+            ColorImage::new(
+                [SCREEN_WIDTH, SCREEN_HEIGHT],
+                (pixels as Box<[_]>).into_vec(),
+            )
+        };
+
+        ctx.screen_area.texture.set(image, Self::FILTER);
     }
 }
