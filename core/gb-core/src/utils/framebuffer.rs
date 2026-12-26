@@ -7,10 +7,14 @@ use core_common::color::Color;
 use crate::constants::{SCREEN_HEIGHT, SCREEN_WIDTH};
 
 pub const FRAMEBUFFER_SIZE: usize = SCREEN_WIDTH * SCREEN_HEIGHT;
-pub const FRAMEBUFFER_BYTES_SIZE: usize = SCREEN_WIDTH * SCREEN_HEIGHT * size_of::<u32>();
+pub const FRAMEBUFFER_BYTES_SIZE: usize = SCREEN_WIDTH * SCREEN_HEIGHT * size_of::<Color>();
 
 pub type FramebufferPixels = [Color; FRAMEBUFFER_SIZE];
 pub type FramebufferBytes = [u8; FRAMEBUFFER_BYTES_SIZE];
+
+const _: () = {
+    assert!(FRAMEBUFFER_BYTES_SIZE == (FRAMEBUFFER_SIZE * std::mem::size_of::<u32>()));
+};
 
 #[derive(Clone)]
 pub struct Framebuffer {
@@ -47,13 +51,13 @@ impl Framebuffer {
     }
 
     #[must_use]
-    pub fn into_bytes(self) -> Box<FramebufferBytes> {
-        self.to_transmuted_boxed_array()
+    pub fn as_casted_ref<T: bytemuck::Pod, const N: usize>(&self) -> &[T; N] {
+        bytemuck::must_cast_ref(self.data.as_ref())
     }
 
     #[must_use]
-    pub fn to_transmuted_boxed_array<T: bytemuck::Pod, const N: usize>(self) -> Box<[T; N]> {
-        bytemuck::cast_box(self.data)
+    pub fn as_bytes_ref(&self) -> &FramebufferBytes {
+        bytemuck::must_cast_ref(self.data.as_ref())
     }
 }
 

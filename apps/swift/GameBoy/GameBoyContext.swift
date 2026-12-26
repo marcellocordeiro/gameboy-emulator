@@ -23,7 +23,7 @@ final class GameBoyContext {
     private var timer: (any Cancellable)?
     
     init() {
-        let frame = [UInt8](repeating: 0, count: Int(GameBoy.width * GameBoy.height) * 4)
+        let frame = [UInt8](repeating: 0, count: GameBoy.framebufferBytesSize)
         
         self.frame = frame
         self.image = Self.bytesToImage(bytes: frame)

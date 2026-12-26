@@ -20,7 +20,7 @@ public:
   ~Context() {
     --counter;
 
-    if (!counter) {
+    if (counter == 0) {
       SDL_Quit();
     }
   }

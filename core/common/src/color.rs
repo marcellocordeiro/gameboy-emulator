@@ -9,6 +9,10 @@ pub struct Color {
     alpha: u8,
 }
 
+const _: () = {
+    assert!(std::mem::size_of::<Color>() == std::mem::size_of::<u32>());
+};
+
 impl Color {
     #[inline]
     #[must_use]

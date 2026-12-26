@@ -41,7 +41,7 @@ impl Joypad {
 
     pub(crate) fn joypad_button_down(&mut self, button: Button) {
         let current_buttons = self.buttons;
-        let new_buttons = self.buttons | (button as u8);
+        let new_buttons = self.buttons | button.as_bitmask();
 
         if new_buttons != current_buttons {
             self.buttons = new_buttons;
@@ -52,7 +52,7 @@ impl Joypad {
     }
 
     pub(crate) fn joypad_button_up(&mut self, key: Button) {
-        self.buttons &= !(key as u8);
+        self.buttons &= !key.as_bitmask();
 
         self.update_joyp();
     }

@@ -23,7 +23,7 @@ struct ButtonsView: View {
             ForEach(JoypadButton.allCases, id: \.self) { button in
                 Text(button.toString)
                     .foregroundStyle(
-                        keyboardContext.buttonsState[button.rawValue] ? Color.accentColor : Color.primary
+                        keyboardContext.buttonsState[Int(button.rawValue)] ? Color.accentColor : Color.primary
                     )
             }
         }

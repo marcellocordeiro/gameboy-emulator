@@ -44,7 +44,7 @@ final class KeyboardContext: Sendable {
             input.button(forKeyCode: mappedTo)?.pressedChangedHandler = { _, _, isPressed in
                 // The notification block is guaranteed to run in the main queue, so we can safely assume this is correct. In case anything changes we'll get an immediate crash due to Swift's dynamic checking
                 MainActor.assumeIsolated {
-                    self.buttonsState[button.rawValue] = isPressed
+                    self.buttonsState[Int(button.rawValue)] = isPressed
                     self.gbContext.setButton(button: button, value: isPressed)
                 }
             }

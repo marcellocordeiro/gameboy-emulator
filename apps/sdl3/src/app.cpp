@@ -35,7 +35,7 @@ auto App::run() -> void {
   auto* gb = gameboy_new(true);
   gameboy_load(gb, {.data = nullptr, .size = 0}, {.data = rom.data(), .size = rom.size()});
 
-  std::array<u8, FRAMEBUFFER_SIZE> framebuffer = {};
+  std::array<u8, FRAMEBUFFER_BYTES_SIZE> framebuffer = {};
 
   auto context = SDL::Context{SDL_INIT_VIDEO | SDL_INIT_GAMEPAD};
 

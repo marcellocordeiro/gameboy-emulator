@@ -17,4 +17,5 @@ set(GIT_SHA
 )
 
 add_subdirectory(apps/sdl3)
+add_subdirectory(apps/sdl3/headless-c)
 add_subdirectory(bindings/ffi)

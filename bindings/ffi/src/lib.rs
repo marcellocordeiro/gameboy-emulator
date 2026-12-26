@@ -1,8 +1,7 @@
 use std::ffi::{c_float, c_void};
 
-use button::Button;
 use gb_core::constants::{SCREEN_HEIGHT, SCREEN_WIDTH};
-use gb_core::types::{DeviceModel, FramebufferBytes};
+use gb_core::types::{Button, DeviceModel, FramebufferBytes};
 use gb_core::{GameBoy as GameBoyInternal, Views as _};
 use types::Buffer;
 
@@ -87,7 +86,7 @@ pub unsafe extern "C" fn gameboy_set_joypad_button(
 ) {
     let gb = &mut unsafe { &mut *gb_ptr }.0;
 
-    gb.set_joypad_button(button.into(), value);
+    gb.set_joypad_button(button, value);
 }
 
 /// # Safety
@@ -97,7 +96,7 @@ pub unsafe extern "C" fn gameboy_set_joypad_button(
 pub unsafe extern "C" fn gameboy_joypad_button_up(gb_ptr: *mut GameBoy, button: Button) {
     let gb = &mut unsafe { &mut *gb_ptr }.0;
 
-    gb.joypad_button_up(button.into());
+    gb.joypad_button_up(button);
 }
 
 /// # Safety
@@ -107,7 +106,7 @@ pub unsafe extern "C" fn gameboy_joypad_button_up(gb_ptr: *mut GameBoy, button: 
 pub unsafe extern "C" fn gameboy_joypad_button_down(gb_ptr: *mut GameBoy, button: Button) {
     let gb = &mut unsafe { &mut *gb_ptr }.0;
 
-    gb.joypad_button_down(button.into());
+    gb.joypad_button_down(button);
 }
 
 /// # Safety
@@ -118,7 +117,8 @@ pub unsafe extern "C" fn gameboy_joypad_button_down(gb_ptr: *mut GameBoy, button
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gameboy_draw_into_frame_rgba8888(gb_ptr: *mut GameBoy, frame: *mut u8) {
     let gb = &mut unsafe { &mut *gb_ptr }.0;
-    let pixels: Box<FramebufferBytes> = gb.framebuffer().to_transmuted_boxed_array();
+    let framebuffer = gb.framebuffer();
+    let pixels = framebuffer.as_bytes_ref();
 
     let slice: &mut FramebufferBytes = unsafe {
         std::slice::from_raw_parts_mut(frame, SCREEN_WIDTH * SCREEN_HEIGHT * 4)
@@ -161,5 +161,4 @@ pub unsafe extern "C" fn gameboy_add_audio_callback(
     }));
 }
 
-pub mod button;
 pub mod types;

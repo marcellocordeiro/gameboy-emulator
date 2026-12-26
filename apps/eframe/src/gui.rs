@@ -104,7 +104,7 @@ impl Gui {
     fn render_main_area(&mut self, ui: &mut egui::Ui, gb_ctx: &GameBoy) {
         CentralPanel::default().show(ui, |ui| {
             if gb_ctx.cartridge_inserted() {
-                ScreenArea::update(self, gb_ctx.framebuffer());
+                ScreenArea::update(self, &gb_ctx.framebuffer());
                 ScreenArea::draw(self, ui);
             } else {
                 RomDropArea::draw(self, ui);

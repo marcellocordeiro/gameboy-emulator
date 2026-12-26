@@ -23,7 +23,8 @@ pub fn validate_fibonacci(gb: &GameBoy) -> Result<(), Error> {
 }
 
 pub fn validate_screenshot(gb: &GameBoy, name: &'static str) -> Result<(), Error> {
-    let frame = gb.framebuffer().into_bytes();
+    let framebuffer = gb.framebuffer();
+    let frame = framebuffer.as_bytes_ref();
 
     let expected_image = image::open(format!("./tests/expected/{name}.png")).inspect_err(|_| {
         dump_image(format!("./tests/actual/{name}.png"), frame.as_ref()).unwrap();

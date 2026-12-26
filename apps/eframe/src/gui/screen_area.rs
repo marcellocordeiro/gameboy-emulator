@@ -35,14 +35,11 @@ impl ScreenArea {
         });
     }
 
-    pub fn update(ctx: &mut Gui, screen: Framebuffer) {
+    pub fn update(ctx: &mut Gui, framebuffer: &Framebuffer) {
         let image = {
-            let pixels: Box<[Color32; FRAMEBUFFER_SIZE]> = screen.to_transmuted_boxed_array();
+            let pixels = framebuffer.as_casted_ref::<Color32, FRAMEBUFFER_SIZE>();
 
-            ColorImage::new(
-                [SCREEN_WIDTH, SCREEN_HEIGHT],
-                (pixels as Box<[_]>).into_vec(),
-            )
+            ColorImage::new([SCREEN_WIDTH, SCREEN_HEIGHT], pixels.to_vec())
         };
 
         ctx.screen_area.texture.set(image, Self::FILTER);
